@@ -16,6 +16,29 @@ export function Navigation() {
   const toggle = useRef<HTMLButtonElement>(null);
   const groupToggle = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    const background = [...document.querySelectorAll<HTMLElement>('main, footer')];
+    const previousInert = background.map(element => element.inert);
+    document.body.style.overflow = 'hidden';
+    background.forEach(element => { element.inert = true; });
+    const keepFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const controls = [...(header.current?.querySelectorAll<HTMLElement>('a, button') ?? [])]
+        .filter(element => element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden');
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    window.addEventListener('keydown', keepFocus);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      background.forEach((element, index) => { element.inert = previousInert[index]; });
+      window.removeEventListener('keydown', keepFocus);
+    };
+  }, [open]);
+  useEffect(() => {
     const close = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (group) { setGroup(null); groupToggle.current?.focus(); }
@@ -43,7 +66,7 @@ export function Navigation() {
   return <header className="site-header" ref={header} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) { setGroup(null); setOpen(false); } }}>
     <div className="nav-shell">
       <Link href="/" className="header-brand" aria-label="Western Roos home" onClick={closeAll}><BrandMark brand={parentBrand} compact /><span>WESTERN ROOS<small>TOURNAMENT SOFTBALL CLUB</small></span></Link>
-      <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" onClick={() => { setOpen(!open); setGroup(null); }}>{open ? "Close ×" : "Menu ☰"}</button>
+      <button ref={toggle} className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="main-navigation" onClick={() => { setOpen(!open); setGroup(null); }}><span>{open ? 'Close' : 'Menu'}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7">{open ? <path d="m4 4 12 12M16 4 4 16" /> : <path d="M2 5h16M2 10h16M2 15h16" />}</svg></button>
       <nav id="main-navigation" aria-label="Main navigation" className={open ? "navigation is-open" : "navigation"}>
         {navigation.map(item => "href" in item ? <Link onClick={closeAll} key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link> : <div className="nav-group" key={item.label}>
           <button className="nav-group-toggle" aria-expanded={group === item.label} aria-controls={`nav-${item.label.replaceAll(" ", "-")}`} data-active={item.children.some(child => pathname === child.href || pathname.startsWith(child.href + "/"))} onClick={e => { groupToggle.current = e.currentTarget; setGroup(group === item.label ? null : item.label); }}>{item.label} <span aria-hidden="true">⌄</span></button>

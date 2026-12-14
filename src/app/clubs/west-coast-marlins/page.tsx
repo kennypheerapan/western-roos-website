@@ -5,6 +5,8 @@ import { Button, clubStyle } from "@/components/ui";
 import { ClubFamilyNav, ClubGraphic, ClubIntro, ClubPathways, ClubCompetition, ClubNews, ClubGallery, ClubJoinCTA } from "@/components/clubs/shared";
 import "../clubs.css";
 import { ClubTeamsSection } from "@/components/teams/pages";
+// The published team directory is read at request time, even when absent during build.
+export const dynamic = 'force-dynamic';
 const club = clubs.find(c => c.slug === "west-coast-marlins")!;
 export const metadata: Metadata = { title: club.name, description: club.description };
 export default function MarlinsPage() {

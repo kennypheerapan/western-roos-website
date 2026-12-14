@@ -14,3 +14,8 @@ scripts/*cms*
 scripts/check-build*
 scripts/check-final*
 scripts/start-one-draft-session.mjs
+FINAL-OPERATIONAL-ACCEPTANCE.md
+SPRINT-CHECKPOINT.md
+FINAL-HANDOVER-REPORT.md
+HANDOVER-AUDIT.md
+MOBILE-DESIGN-REVIEW.md

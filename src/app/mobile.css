@@ -1,4 +1,4 @@
-/* BUILD 06.5: shared mobile rhythm; desktop declarations remain untouched. */
+/* Shared mobile rhythm; desktop declarations remain untouched. */
 @media (max-width: 1000px) {
   .site-header { height: auto; min-height: 72px; }
   .nav-shell { min-height: 72px; padding-block: 10px; }
@@ -68,4 +68,94 @@
   .join-photo { inset: auto 0 0; height: 280px; min-height: 0; }
   .beyond-card { min-height: 320px; }
   .footer { padding-top: 40px; }
+}
+
+/* President review polish. All changes are limited to the existing mobile/tablet breakpoints. */
+@media (max-width: 1000px) {
+  body { --lime: #f3ca42; }
+  .site-header .nav-shell { gap: 12px; }
+  .site-header .menu-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 6px; min-width: 78px; }
+  .site-header .menu-toggle[aria-expanded="true"] { background: #f3ca42; color: var(--navy); border-color: #f3ca42; }
+  .site-header .navigation { display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 0; top: 100%; max-height: calc(100dvh - 72px); padding: 12px 24px max(24px, env(safe-area-inset-bottom)); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 180ms ease, transform 180ms ease, visibility 180ms; box-shadow: 0 20px 40px #0006; }
+  .site-header .navigation.is-open { visibility: visible; opacity: 1; transform: none; }
+  .site-header .navigation > a, .site-header .nav-group-toggle { min-height: 52px; font-size: .9375rem; letter-spacing: .035em; }
+  .site-header .nav-group-toggle { padding-block: 12px; }
+  .site-header .nav-group-toggle > span { transition: transform 180ms; font-size: 1.3rem; }
+  .site-header .nav-group-toggle[aria-expanded="true"] > span { transform: rotate(180deg); }
+  .site-header .nav-submenu { margin: 8px 0 12px; padding: 4px 16px; border-left-color: #f3ca42; border-radius: 0 6px 6px 0; }
+  .site-header .nav-submenu a { font-size: .875rem; min-height: 48px; }
+  .site-header .navigation .nav-join { background: #f3ca42; border-color: #f3ca42; color: var(--navy); margin-top: 16px; border-radius: 4px; }
+  .site-header .navigation a[aria-current], .site-header .nav-group-toggle[data-active="true"] { color: #f3ca42; }
+  .site-header .navigation .nav-join[aria-current] { color: var(--navy); }
+  .site-header .navigation > a[aria-current="page"]::after { background: #f3ca42; }
+  main :is(input, select, textarea) { font-size: 16px; }
+  main :is(input, select, textarea, button, a):focus-visible, .site-header :focus-visible, .footer :focus-visible { outline: 3px solid #f3ca42; outline-offset: 3px; }
+}
+@media (max-width: 700px) {
+  .site-header .header-brand > span:last-child { font-size: 1.25rem; }
+  .site-header .header-brand small { font-size: .48rem; letter-spacing: .035em; margin-top: 6px; }
+  .site-header .header-brand .brand-logo { width: 40px; height: 44px; }
+  .site-header .menu-toggle { min-width: 72px; padding-inline: 10px; font-size: .75rem; }
+  main .eyebrow { letter-spacing: .1em; line-height: 1.6; }
+  main .section-heading { gap: 16px; margin-bottom: 24px; }
+  main .section-heading h2 { font-size: clamp(2.4rem, 10vw, 3.2rem); line-height: 1; }
+  main .button { min-height: 48px; border-radius: 4px; }
+  main .button-row { gap: 10px; }
+  main :is(.club-card, .team-card, .competition-card, .competition-empty, .event-empty, .team-empty, .notice-panel) { border-radius: 6px; }
+  main :is(.club-card, .team-card, .event-empty, .team-empty, .notice-panel) { padding: 24px 20px; }
+  main :is(.club-card p, .story-content > p:not(.eyebrow), .beyond-card p) { font-size: .9375rem; line-height: 1.65; }
+  main .club-card > .brand-logo { margin-block: 20px; height: 100px; }
+  main .club-card .club-focus { font-size: .6875rem; line-height: 1.65; }
+  main .tournament-section { padding-block: 40px; }
+  main .tournament-grid { gap: 28px; }
+  main .tournament-info { padding: 24px 20px; border-radius: 6px; }
+  main .team-club-links > a { gap: 14px; padding-block: 20px; }
+  main .team-club-links strong { font-size: 1.875rem; }
+  main .team-club-links small { font-size: .8125rem; }
+  main .team-filters { display: flex; gap: 8px; }
+  main .team-filters button { flex: 1 1 auto; font-size: .875rem; padding: 12px; border-radius: 4px; }
+  main .team-card .media-area { min-height: 0; aspect-ratio: 4/3; }
+  main .competition-filters { gap: 16px; margin-top: 24px; }
+  main .competition-empty { padding: 24px 20px; }
+  main .story, main .story-0 { min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; }
+  main .story .media-area { min-height: 0; height: auto; aspect-ratio: 4/3; }
+  main .story .media-area::after { display: none; }
+  main .story .story-content { position: static; padding: 22px 20px; background: var(--panel); }
+  main .story h3 { font-size: 2rem; line-height: 1.05; }
+  main .story .text-link { font-size: .75rem; }
+  main .editorial-card-copy { padding: 22px 20px; }
+  main .editorial-card-copy h3 { line-height: 1.08; }
+  main .editorial-gallery { gap: 24px; }
+  main .beyond-card { min-height: 370px; border-radius: 4px; }
+  main .beyond-content { padding: 22px 20px; }
+  main .beyond-card h3 { font-size: 2.75rem; }
+  main .shop-shell { width: calc(100% - 32px); padding-bottom: 48px; }
+  main .shop-hero { padding-block: 28px; gap: 16px; }
+  main .shop-hero h1 { font-size: clamp(3rem, 13vw, 4.5rem); margin-top: 0; line-height: 1; }
+  main .shop-catalog { padding-top: 32px; }
+  main .shop-grid { gap: 20px; }
+  main .shop-card { border-radius: 6px; overflow: hidden; }
+  main .shop-card .shop-image { aspect-ratio: 4/3; padding: 24px; }
+  main .shop-card .shop-image img { max-height: 230px; width: auto; max-width: 100%; }
+  main .shop-card-copy { padding: 20px; gap: 10px; }
+  main .shop-card-link { min-height: 48px; align-items: center; padding-top: 12px; }
+  main .shop-filters { gap: 8px; margin-block: 20px 24px; }
+  main .shop-filters button { border-radius: 4px; font-size: .875rem; padding-inline: 12px; }
+  main .shop-notice { border-radius: 0 6px 6px 0; }
+  main .editorial-card { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  main .route-page > .competition-empty + .button { margin-top: 20px; }
+  main .enquiry-fields :is(input, select, textarea) { border-radius: 4px; }
+  .footer .footer-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 20px; }
+  .footer .footer-grid > div { min-width: 0; }
+  .footer .footer-grid > div:first-child { grid-column: 1/-1; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  .footer .footer-grid > div:first-child .brand-logo { width: 110px; height: 80px; margin-bottom: 12px; }
+  .footer .footer-grid h3 { font-size: 2rem; }
+  .footer .footer-grid h4 { margin: 0 0 8px; font-size: .75rem; color: #f3ca42; }
+  .footer .footer-grid p { font-size: .8125rem; line-height: 1.65; }
+  .footer .footer-grid a { display: flex; align-items: center; min-height: 44px; padding-block: 9px; font-size: .8125rem; line-height: 1.5; }
+  .footer .footer-bottom { flex-direction: column; gap: 10px; margin-top: 28px; font-size: .6875rem; padding-block: 20px 28px; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1000px) {
+  html { scroll-behavior: auto; }
+  .site-header *, main *, main *::before, main *::after { animation: none !important; transition: none !important; }
 }

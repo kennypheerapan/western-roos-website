@@ -26,7 +26,10 @@ export function Hero() {
           </Button>
         </div>
       </div>
-      <div className="hero-art">
+      <div
+        className="hero-art"
+        style={{ backgroundImage: homepageMedia.hero.src ? `url("${homepageMedia.hero.src}")` : undefined }}
+      >
         <MediaArea media={homepageMedia.hero} className="hero-photo" />
         <div className="hero-photo-wash" aria-hidden="true" />
         <span className="vertical-label">WESTERN ROOS / SOFTBALL</span>

@@ -1,51 +1,103 @@
-/* Full-height desktop photograph with a feathered edge; the original source
-   and the tablet/mobile 4:3 composition remain untouched. */
-.hero-team::before {
-  background: linear-gradient(90deg, #081321 0 39%, transparent 48%);
-}
+/* Extend the same photograph under the copy without enlarging the group
+   beyond the height of a wide screen. The foreground holds the sharp crop. */
 .hero-team .hero-art {
-  inset: 0 0 0 auto;
-  width: 60%;
-  max-width: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  aspect-ratio: auto;
-  transform: none;
+  background-position: left center;
+  background-size: cover;
   opacity: 1;
   clip-path: none;
+  pointer-events: none;
 }
 .hero-team .hero-photo {
-  /* A long, eased fade lets the left-hand image emerge gradually from navy.
-     Only opacity changes: the central group and foreground faces stay sharp. */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / .08) 6%, rgb(0 0 0 / .28) 14%, rgb(0 0 0 / .56) 23%, rgb(0 0 0 / .8) 32%, rgb(0 0 0 / .95) 40%, #000 48%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / .08) 6%, rgb(0 0 0 / .28) 14%, rgb(0 0 0 / .56) 23%, rgb(0 0 0 / .8) 32%, rgb(0 0 0 / .95) 40%, #000 48%);
+  left: auto;
+  width: min(100%, max(1200px, 66%));
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
 }
-.hero-team .hero-photo img { object-fit: cover; filter: none; }
-@media (min-width: 1001px) {
-  .hero-team .hero-photo img { object-position: 85% 50%; }
+.hero-team .hero-photo img {
+  object-fit: cover;
+  object-position: 92% 40%;
+  filter: none;
 }
-.hero-team .hero-photo::before { display: none; }
+.hero-team .hero-photo::before,
+.hero-team .hero-geometry,
+.hero-team .hero-outline,
+.hero-team .vertical-label { display: none; }
+
+/* Fade the blur independently so the right edge stays crisp. */
+.hero-team::before {
+  background: transparent;
+  backdrop-filter: blur(7px);
+  mask-image: linear-gradient(90deg, #000 20%, rgb(0 0 0 / .8) 34%, transparent 60%);
+}
 .hero-team .hero-photo-wash {
-  background: none;
+  background:
+    linear-gradient(90deg, #061325ef, #061325db 26%, #061325ad 40%, #06132545 54%, transparent 70%),
+    linear-gradient(0deg, #051021ed, #05102170 13%, transparent 32%);
 }
-.hero-team .hero-outline, .hero-team .vertical-label { display: none; }
 .hero-team .hero-media-label { right: 24px; bottom: 76px; left: auto; color: white; text-shadow: 0 1px 4px #000; }
+.hero-team .hero-copy, .hero-team .hero-content .eyebrow { color: #e1e9f7; }
+.hero-team .button-secondary { background-color: #08132170; border-color: #ffffff8c; }
+.hero-team .button-secondary:hover { background-color: #fff; color: #081321; }
+
 @media (max-width: 1000px) {
-  .hero-team { min-height: 0; }
-  .hero-team::before { display: none; }
-  .hero-team .hero-content { padding-bottom: 28px; }
-  .hero-team .hero-art {
-    position: relative;
-    inset: auto;
-    transform: none;
-    width: calc(100% - 32px);
-    height: auto;
-    aspect-ratio: 4 / 3;
-    margin-inline: auto;
-    clip-path: none;
-    border-bottom: 3px solid var(--blue);
-  }
-  .hero-team .hero-photo { -webkit-mask-image: none; mask-image: none; }
-  .hero-team .hero-photo-wash { background: none; }
+  .hero.hero-team { min-height: 0; }
+  .hero-team .hero-photo { mask-image: none; }
   .hero-team .hero-media-label { display: none; }
-  .hero-team .hero-bottom { position: relative; margin-top: 20px; }
+  .hero-team h1 > span:not(.hero-dot) { color: #f3ca42; }
+  .hero-team .hero-content .eyebrow { font-size: .625rem; letter-spacing: .08em; }
+  .hero-team .hero-content { padding-block: 52px 60px; }
+  .hero-team .hero-content h1 { font-size: clamp(4rem, 11vw, 7rem); }
+  .hero-team .hero-subtitle { font-size: 1.25rem; margin-top: 20px; }
+  .hero-team .hero-copy { max-width: 34ch; font-size: .9375rem; margin-block: 16px 24px; }
+  .hero-team .hero-bottom { position: relative; align-items: center; }
+  .hero-team .hero-bottom a { min-height: 44px; }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hero-team .button-row { display: grid; grid-template-columns: 1fr 1fr; width: clamp(310px, 44vw, 390px); gap: 10px; }
+  .hero-team .button-row .button { min-width: 0; padding-inline: 10px; font-size: .6875rem; letter-spacing: .025em; gap: 6px; }
+  .hero-team .hero-copy { max-width: 26ch; }
+}
+
+@media (max-width: 700px) {
+  /* Keep the foreground faces between the copy and actions. */
+  .hero-team .hero-photo {
+    min-height: 0;
+    bottom: 54px;
+    height: auto;
+    mask-image: linear-gradient(180deg, #000 80%, transparent);
+  }
+  .hero-team .hero-photo img { object-position: right center; }
+  .hero-team::before {
+    backdrop-filter: blur(4px);
+    mask-image: linear-gradient(145deg, #000, transparent 51%);
+  }
+  .hero-team .hero-photo-wash {
+    background:
+      linear-gradient(130deg, #061325ea, #06132597 37%, transparent 70%),
+      linear-gradient(180deg, #06132580, #06132545 44%, transparent 56%, #06132514 66%, #061325f5 84%, #061325);
+  }
+  .hero-team .hero-content { padding-block: 28px 18px; }
+  .hero-team .hero-content .eyebrow { letter-spacing: .1em; gap: 10px; max-width: 32ch; }
+  .hero-team .accent-line { width: 20px; flex-shrink: 0; background: #f3ca42; }
+  .hero-team .hero-content h1 { font-size: clamp(4rem, 18vw, 6rem); line-height: .86; margin-top: 20px; letter-spacing: -.025em; }
+  .hero-team .hero-dot { color: #f3ca42; }
+  .hero-team .hero-subtitle { margin-top: 16px; font-size: 1.125rem; letter-spacing: .06em; }
+  .hero-team .hero-copy { margin: 10px 0 0; max-width: 26ch; line-height: 1.55; }
+  .hero-team .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: clamp(118px, 35vw, 165px); }
+  .hero-team .button-row .button { min-width: 0; gap: 8px; padding: 12px; font-size: .6875rem; letter-spacing: .025em; }
+  .hero-team .button:not(.button-secondary) { background: #f3ca42; border-color: #f3ca42; color: #091323; }
+  .hero-team .hero-bottom { padding-block: 10px 12px; gap: 4px; font-size: .625rem; letter-spacing: .06em; }
+  .hero-team .hero-bottom a { font-size: .8125rem; }
+}
+@media (max-width: 365px) {
+  .hero-team .hero-content { padding-top: 20px; }
+  .hero-team .hero-content h1 { font-size: 3.625rem; margin-top: 12px; }
+  .hero-team .hero-subtitle { margin-top: 12px; }
+  .hero-team .button-row { margin-top: 156px; }
+  .hero-team .button-row .button { justify-content: center; white-space: nowrap; }
+  .hero-team .button-row .button > span { display: none; }
 }

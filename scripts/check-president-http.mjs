@@ -4,6 +4,15 @@ import fs from 'node:fs';
 const base = 'http://127.0.0.1:3041';
 const initial = await fetch(base);
 assert.equal(initial.headers.get('x-president-preview'), 'read-only');
+// A disconnected build must not cache pages that read the team directory
+// at runtime. Next otherwise throws a static-to-dynamic error on first use.
+const { routes } = JSON.parse(fs.readFileSync('.next/prerender-manifest.json', 'utf8'));
+for (const club of ['united', 'west-coast-marlins']) {
+  for (const suffix of ['', '/teams']) {
+    const path = '/clubs/' + club + suffix;
+    assert(!Object.hasOwn(routes, path), path + ' must be rendered on request');
+  }
+}
 const checks = [];
 async function check(route, options = {}, expected = 200) {
   const r = await fetch(base + route, { ...options, redirect: 'manual' });
@@ -17,6 +26,9 @@ async function check(route, options = {}, expected = 200) {
 }
 for (const route of ['/', '/clubs', '/clubs/united', '/clubs/west-coast-marlins', '/about', '/join', '/contact', '/teams', '/players', '/training', '/news', '/events', '/gallery', '/fixtures', '/tournaments', '/shop', '/shop/marlins-polo', '/shop/cart', '/checkout', '/sponsors', '/documents', '/resources']) await check(route);
 for (const route of ['/admin', '/admin/login', '/admin/applications', '/admin/orders', '/admin/players', '/admin/teams', '/admin/products', '/admin/enquiries', '/admin/news', '/admin/settings', '/api/admin/assets', '/api/admin/assets/00000000-0000-4000-8000-000000000000', '/api/media/00000000-0000-4000-8000-000000000000', '/content/00000000-0000-4000-8000-000000000000', '/.env.local', '/supabase.zip']) await check(route, {}, 404);
+for (const path of ['content', 'training', 'competitions', 'tournaments', 'events', 'sponsors', 'documents', 'media', 'squads', 'settings', 'content/new?kind=news']) {
+  if (!checks.some(entry => entry.route === '/admin/' + path)) await check('/admin/' + path, {}, 404);
+}
 for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']) {
   for (const route of ['/', '/join', '/api/membership', '/api/orders', '/api/orders/review', '/api/enquiries', '/api/admin/assets', '/admin/news']) {
     const body = await check(route, { method, headers: { Origin: base, 'Content-Type': 'application/json', 'Next-Action': 'invalid-direct-action' }, body: '{}' }, 403);

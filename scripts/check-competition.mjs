@@ -5,6 +5,8 @@ import Module, { createRequire } from 'node:module';
 const load = createRequire(import.meta.url);
 import assert from 'node:assert/strict';
 import ts from 'typescript';
+const originalLoad = Module._load;
+Module._load = function(id, ...args) { return id === 'server-only' ? {} : originalLoad.call(this, id, ...args); };
 const resolve = Module._resolveFilename;
 Module._resolveFilename = function(id, ...args) { return resolve.call(this, id.startsWith('@/') ? path.resolve('src', id.slice(2)) : id, ...args); };
 for (const ext of ['.ts', '.tsx']) Module._extensions[ext] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText, filename);
@@ -54,14 +56,12 @@ assert(routes.generateStaticParams().some(p=>p.slug.join('/')==='tournaments/tes
   const metadata=await routes.generateMetadata({params:Promise.resolve({slug:['fixtures','latest']})});
   assert.match(metadata.title,/TEST ONLY/);
   await assert.rejects(()=>routes.default({params:Promise.resolve({slug:['fixtures','unknown']})}));
-  const matchHtml=render(React.createElement(MatchPage,{match:matches.find(m=>m.id==='latest')}));
+  const matchHtml=render(await MatchPage({match:matches.find(m=>m.id==='latest')}));
   assert.match(matchHtml,/0<span/);
   assert.doesNotMatch(matchHtml,/Match summary|Match notes/);
   assert.match(matchHtml,/team-fallback/);
-  const tournamentHtml=render(React.createElement(TournamentPage,{tournament:data.tournaments[0]}));
+  const tournamentHtml=render(await TournamentPage({tournament:data.tournaments[0]}));
   fs.mkdirSync('test-results',{recursive:true});
   fs.writeFileSync('test-results/competition-populated.html',matchHtml+tournamentHtml);
   console.log('PASS: empty data, future sorting, away-club membership, external exclusion, status handling, zero scores, identities, tournament membership, route generation, metadata and unknown-route 404.');
 })();
-
-
